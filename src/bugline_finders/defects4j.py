@@ -1,5 +1,7 @@
 """Finding the buggy lines in Defects4J dataset by comparing buggy and correct versions"""
 
+import os
+import csv
 import contextlib
 import difflib
 import json
@@ -9,6 +11,7 @@ import shutil
 import subprocess
 import threading
 from dataclasses import asdict, dataclass
+from subprocess import TimeoutExpired, CalledProcessError
 from pathlib import Path
 from typing import Iterable
 
@@ -48,6 +51,22 @@ query = JAVA_LANGUAGE.query(
 )
 
 java_lexer = JavaLexer(stripnl=False)
+
+# Resolve Defects4J home directory
+if "DEFECTS4J_HOME" in os.environ:
+    D4J_HOME = Path(os.environ["DEFECTS4J_HOME"])
+else:
+    d4j_bin = shutil.which("defects4j")
+    if not d4j_bin:
+        raise RuntimeError("Defects4J not found. Set DEFECTS4J_HOME or add defects4j to PATH.")
+    # defects4j is at <D4J_HOME>/framework/bin/defects4j
+    D4J_HOME = Path(d4j_bin).resolve().parents[2]
+
+D4J_HOME = D4J_HOME.resolve()
+D4J_SCRIPT = (D4J_HOME / "framework" / "bin" / "defects4j").resolve()
+
+if not D4J_SCRIPT.exists():
+    raise FileNotFoundError(f"defects4j script not found at {D4J_SCRIPT}")
 
 
 @dataclass
@@ -93,7 +112,8 @@ def check_java_version():
     pattern = r'"(\d+\.\d+).*"'
     java_version = re.search(pattern, java_version_string).groups()[0]
 
-    if d4j_version == "1.4":
+    # if d4j_version == "1.4":
+    if d4j_version in {"1.2", "1.4"}:
         assert java_version == "1.7", "Wrong Java version, needs Java 7"
     elif d4j_version == "2.0":
         assert java_version == "1.8", "Wrong Java version, needs Java 8"
@@ -136,12 +156,38 @@ def remove_comments(code: str) -> str:
     return "".join(comment_stripped_code)
 
 
+# def get_diff_lines(
+#     pid: int, fromfile: Path, tofile: Path, context_size: int = 0
+# ) -> Iterable[str]:
+#     with (
+#         open(fromfile, encoding="cp1256") as source_file,
+#         open(tofile, encoding="cp1256") as target_file,
+#     ):
+#         source = remove_comments(source_file.read())
+#         target = remove_comments(target_file.read())
+
+#     diff_lines = difflib.unified_diff(
+#         source.splitlines(keepends=True),
+#         target.splitlines(keepends=True),
+#         fromfile=str(fromfile.relative_to(d4j_tmp_dir / f"{pid}/buggy")),
+#         tofile=str(tofile.relative_to(d4j_tmp_dir / f"{pid}/fixed")),
+#         n=context_size,
+#     )
+
+#     return diff_lines
+
+
 def get_diff_lines(
-    pid: int, fromfile: Path, tofile: Path, context_size: int = 0
+    fromfile: Path,
+    tofile: Path,
+    *,
+    buggy_root: Path,
+    fixed_root: Path,
+    context_size: int = 0,
 ) -> Iterable[str]:
     with (
-        open(fromfile, encoding="cp1256") as source_file,
-        open(tofile, encoding="cp1256") as target_file,
+        open(fromfile, encoding="utf-8", errors="replace") as source_file,
+        open(tofile, encoding="utf-8", errors="replace") as target_file,
     ):
         source = remove_comments(source_file.read())
         target = remove_comments(target_file.read())
@@ -149,11 +195,10 @@ def get_diff_lines(
     diff_lines = difflib.unified_diff(
         source.splitlines(keepends=True),
         target.splitlines(keepends=True),
-        fromfile=str(fromfile.relative_to(d4j_tmp_dir / f"{pid}/buggy")),
-        tofile=str(tofile.relative_to(d4j_tmp_dir / f"{pid}/fixed")),
+        fromfile=str(fromfile.relative_to(buggy_root)),
+        tofile=str(tofile.relative_to(fixed_root)),
         n=context_size,
     )
-
     return diff_lines
 
 
@@ -215,11 +260,25 @@ def get_file_path(dir_path: Path, class_name: str) -> Path:
     return dir_path / f"{class_name.replace('.', '/')}.java"
 
 
-def run_d4j_cmd(cmd: str) -> str:
-    d4j_cmd = f"perl {d4j_bin} {cmd}"
-    args = shlex.split(d4j_cmd)
-    result = subprocess.run(args, capture_output=True, check=True, text=True)
-    return result.stdout
+def run_d4j_cmd(cmd: str, *, timeout_sec: int = 600) -> str:
+    args = ["perl", str(D4J_SCRIPT)] + cmd.split()
+    try:
+        res = subprocess.run(
+            args,
+            capture_output=True,
+            text=True,
+            check=True,
+            timeout=timeout_sec,
+        )
+        return res.stdout.strip()
+    except subprocess.TimeoutExpired as e:
+        print(f"[TIMEOUT {timeout_sec}s] {' '.join(args)}: {e}")
+        raise
+    except subprocess.CalledProcessError as e:
+        print(f"[FAIL] {' '.join(args)}")
+        print("stdout:\n", e.stdout)
+        print("stderr:\n", e.stderr)
+        raise
 
 
 def run_project_query(project_id: str, fields: str) -> str:
@@ -230,12 +289,17 @@ def run_project_query(project_id: str, fields: str) -> str:
 def checkout_source(
     project_id: str, bug_id: str, buggy: bool, checkout_dir: Path
 ) -> None:
+    if checkout_dir.exists():
+        shutil.rmtree(checkout_dir)
     checkout_dir.mkdir(parents=True, exist_ok=True)
 
     cmd = (
         f"checkout -p {project_id} -v {bug_id}{'b' if buggy else 'f'} -w {checkout_dir}"
     )
-    run_d4j_cmd(cmd)
+    # run_d4j_cmd(cmd)
+    print(f"[{project_id}-{bug_id}{'b' if buggy else 'f'}] checkout -> {checkout_dir}", flush=True)
+    run_d4j_cmd(cmd, timeout_sec=60)
+    print(f"[{project_id}-{bug_id}{'b' if buggy else 'f'}] checkout done", flush=True)
 
 
 def worker_func(project_id: str, bug_id: str) -> tuple[str, list[DiffHunk]]:
@@ -243,12 +307,23 @@ def worker_func(project_id: str, bug_id: str) -> tuple[str, list[DiffHunk]]:
 
     pid = threading.get_ident()
 
-    buggy_checkout_dir = d4j_tmp_dir / f"{pid}/buggy"
-    fixed_checkout_dir = d4j_tmp_dir / f"{pid}/fixed"
+    # buggy_checkout_dir = d4j_tmp_dir / f"{pid}/buggy"
+    # fixed_checkout_dir = d4j_tmp_dir / f"{pid}/fixed"
+
+    buggy_checkout_dir = d4j_tmp_dir / f"{project_id}_{bug_id}_buggy"
+    fixed_checkout_dir = d4j_tmp_dir / f"{project_id}_{bug_id}_fixed"
 
     # Checkout buggy and fixed versions of the source code
-    checkout_source(project_id, bug_id, True, buggy_checkout_dir)
-    checkout_source(project_id, bug_id, False, fixed_checkout_dir)
+    try:
+        checkout_source(project_id, bug_id, True, buggy_checkout_dir)
+        checkout_source(project_id, bug_id, False, fixed_checkout_dir)
+    except (TimeoutExpired, CalledProcessError) as e:
+        print(f"[SKIP] {project_id}-{bug_id}: checkout failed: {type(e).__name__}", flush=True)
+        # cleanup partial checkouts to avoid poisoning future runs
+        shutil.rmtree(buggy_checkout_dir, ignore_errors=True)
+        shutil.rmtree(fixed_checkout_dir, ignore_errors=True)
+        return bug_id, []
+
     source_dir_name = run_d4j_cmd(f"export -p dir.src.classes -w {buggy_checkout_dir}")
     modified_classes: list[str] = run_d4j_cmd(
         f"export -p classes.modified -w {buggy_checkout_dir}"
@@ -266,7 +341,15 @@ def worker_func(project_id: str, bug_id: str) -> tuple[str, list[DiffHunk]]:
 
         # if source or target doesn't exist, patch needs creation or deletion of a file
         if buggy_file_path.exists() and fixed_file_path.exists():
-            diff_lines = list(get_diff_lines(pid, buggy_file_path, fixed_file_path))
+            # diff_lines = list(get_diff_lines(pid, buggy_file_path, fixed_file_path))
+            diff_lines = list(
+                get_diff_lines(
+                    buggy_file_path,
+                    fixed_file_path,
+                    buggy_root=buggy_checkout_dir,
+                    fixed_root=fixed_checkout_dir,
+                )
+            )
             file_hunks = process_hunks(diff_lines)
 
             for hunk in file_hunks:
@@ -278,10 +361,47 @@ def worker_func(project_id: str, bug_id: str) -> tuple[str, list[DiffHunk]]:
     return bug_id, hunks
 
 
+def list_projects_and_bugs_d4j12(d4j_home: str) -> dict[str, list[str]]:
+    projects_dir = Path(d4j_home) / "framework" / "projects"
+    if not projects_dir.exists():
+        raise FileNotFoundError(f"Could not find projects dir: {projects_dir}")
+
+    projects: dict[str, list[str]] = {}
+
+    for proj_dir in projects_dir.iterdir():
+        if not proj_dir.is_dir():
+            continue
+
+        pid = proj_dir.name
+
+        commit_db = proj_dir / "commit-db"
+        if not commit_db.exists():
+            # some non-project dirs exist; just skip
+            continue
+
+        bug_ids: list[str] = []
+        with commit_db.open(newline="") as f:
+            reader = csv.reader(f)
+            for row in reader:
+                if not row:
+                    continue
+                first = row[0].strip()
+                if first.isdigit():
+                    bug_ids.append(first)
+
+        # keep deterministic order + remove duplicates if any
+        bug_ids = sorted(set(bug_ids), key=lambda x: int(x))
+
+        if bug_ids:
+            projects[pid] = bug_ids
+
+    return projects
+
+
 def main():
     check_java_version()
 
-    n_jobs = 6
+    n_jobs = 1
     bug_hunks: dict[str, list[DiffHunk]] = {}
 
     projects: dict[str, list[str]] = {}
@@ -290,6 +410,19 @@ def main():
             pid: run_d4j_cmd(f"bids -p {pid}").splitlines()
             for pid in run_d4j_cmd("pids").splitlines()
         }
+    elif d4j_version == "1.2":
+        projects = list_projects_and_bugs_d4j12(D4J_HOME)
+        print(f"Projects: {projects}")
+
+        # all_projects = list_projects_and_bugs_d4j12(D4J_HOME)
+
+        # # DEBUG: only run Chart
+        # projects = {
+        #     # "Chart": all_projects["Chart"],
+        #     "Time": all_projects["Time"]
+        # }
+
+        # print(f"Projects (debug): {projects}")
     else:
         projects = {
             "Closure": ["63", "93"],

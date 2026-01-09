@@ -1,0 +1,941 @@
+if (!removeGlobals) { return; }
+if (implicitProto == null) {   currentPropertyNames = ImmutableSet.of(); } else {
+}
+if (c.canInline(t.getScope())) {
+private boolean canInline(final Scope scope) {
+case Token.NAME: Var var = scope.getOwnSlot(input.getString()); if (var != null && var.getParentNode().isCatch()) { return true; }
+if (detectInheritanceCycle()) {
+if (detectInheritanceCycle()) {
+if (gramps.isDelProp()) { return false; }
+
+
+
+
+if (resultEqualsValue) {
+return ctorType.getGreatestSubtype(type); } else {
+return type.isSubtype(ctorType) ? null : type; }
+&& !isNamedParameter(var)
+private boolean isNamedParameter(Var v) { return v.getParentNode().isParamList(); }
+filename = filename.replace("\\", "/");
+String moduleName = guessCJSModuleName(script.getSourceFileName());
+return anyResultsMatch(n, MAY_BE_STRING_PREDICATE);
+
+List<DiGraphEdge<Node, Branch>> branchEdges = getCfg().getOutEdges(cfgNode); for (DiGraphEdge<Node, Branch> edge : branchEdges) { if (edge.getValue() == Branch.ON_EX) { return true; } }
+Node next = c.getNext();
+
+cfa.createEdge(fromNode, Branch.ON_EX, finallyNode);
+if (n.isDelProp()) { return true; }
+private final Node aliasDefinition;
+AliasedTypeNode(Node typeReference, Node aliasDefinition,
+this.aliasDefinition = aliasDefinition;
+String typeName = typeReference.getString(); String aliasExpanded = Preconditions.checkNotNull(aliasDefinition.getQualifiedName()); Preconditions.checkState(typeName.startsWith(aliasName)); typeReference.setString(typeName.replaceFirst(aliasName, aliasExpanded));
+aliasUsages.add(new AliasedTypeNode(typeNode, aliasedNode, baseName));
+JSDocInfo rValueInfo = rValue.getJSDocInfo(); if (rValueInfo != null && rValueInfo.hasType()) {
+return rValueInfo.getType().evaluate(scope, typeRegistry); } else if (rValue.getJSType() != null && !rValue.getJSType().isUnknownType()) {
+if (options.dependencyOptions.needsManagement()) {
+case Token.THIS:
+break;
+if (value != null && value.getNext() == null && NodeUtil.isImmutableValue(value)) {
+if (n.isExprResult() || n.isBlock()) {
+if (!isResultUsed &&
+if (n.isExprResult() || n.isBlock()) {
+
+if (n.isQualifiedName() && n.getJSDocInfo() != null) {
+
+
+for (int i = 0; current != null; i++) { if (i != intIndex) { if (mayHaveSideEffects(current)) { return n; } } else {
+}
+if (parent.isVar() && n.hasChildren() && n.getFirstChild().isQualifiedName()) {
+} else if (v.isBleedingFunction()) {   } else if (parent.getType() == Token.LP) {
+
+scope = traverseChildren(n, scope);
+
+backwardsInferenceFromCallSite(n, ct);
+
+private Set<String> modulesWithExports = Sets.newHashSet();
+if (!modulesWithExports.contains(moduleName)) { return; }
+modulesWithExports.add(moduleName);
+private static Node blockUnchecked(Node stmt) { return new Node(Token.BLOCK, stmt); }
+Preconditions.checkState(tryBody.isBlock()); Preconditions.checkState(finallyBody.isBlock());
+Node catchBody = blockUnchecked(catchNode).copyInformationFrom(catchNode);
+@Override void addConstant(String newcode) { add("0"); }
+Set<String> validProperties = Sets.newHashSet();
+String propName = parent.getLastChild().getString(); if (!validProperties.contains(propName)) { if (NodeUtil.isVarOrSimpleAssignLhs(parent, gramps)) { validProperties.add(propName); } else { return false; } }
+validProperties.add(child.getString());
+private boolean unknownDependencies = false;
+if (n.isName()) {
+if (dep == null) { def.unknownDependencies = true; } else {
+}
+if (def.unknownDependencies) { return true; }
+(new NodeTraversal(compiler, this)).traverseRoots(externs, root);
+
+int lineStartChar = -1;
+lineStartChar = stream.getCharno() + 1;
+lineStartChar = 0;
+boolean isEOC = token == JsDocToken.EOC; if (!isEOC) { if (lineStartChar != -1 && option == WhitespaceOption.PRESERVE) { int numSpaces = stream.getCharno() - lineStartChar; for (int i = 0; i < numSpaces; i++) { builder.append(' '); } lineStartChar = -1; } else if (builder.length() > 0) {
+builder.append(' '); } }
+
+if (hasReferenceName()) { return; }
+unrollBinaryOperator(n, type, opstr, context, rhsContext, p, p + 1);
+cc.addOp(opStr, true);
+if (getLastChar() != ' ' && op.charAt(0) != ',') {
+if (constraintObj != null) { type.matchConstraint(constraintObj);
+if (convention.getSingletonGetterClassName(callNode) != null) { return false; }
+if (!bodyNode.isBlock()) {    Preconditions.checkState(config.isIdeMode); bodyNode = IR.block(); }
+body.isBlock(), body);
+if ((x < 0 || negativeZero) && prev == '-') {
+sb.append(getPropertyType(property).toStringHelper(forAnnotations));
+if (!forAnnotations && i == MAX_PRETTY_PRINTED_PROPERTIES) {
+return forAnnotations ? "?" : "{...}";
+JsName name = getName(ns.name, true);
+
+while (oldParams.hasNext()) { paramBuilder.newParameterFromNode(oldParams.next()); }
+if (!isVarArgs) { while (oldParameterType != null && !isVarArgs) { builder.newParameterFromNode(oldParameterType); oldParameterType = oldParameterType.getNext(); } }
+if (loopNode.isForEach()) { errorReporter.error( "unsupported language extension: for each", sourceName, loopNode.getLineno(), "", 0);   return newNode(Token.EXPR_RESULT, Node.newNumber(0)); }
+private List<Node> lentObjectLiterals = null;
+if (n.getParent() != null && NodeUtil.isStatement(n) && lentObjectLiterals != null) { for (Node objLit : lentObjectLiterals) { defineObjectLiteral(objLit); } lentObjectLiterals.clear(); }
+JSDocInfo info = n.getJSDocInfo(); if (info != null && info.getLendsName() != null) { if (lentObjectLiterals == null) { lentObjectLiterals = Lists.newArrayList(); } lentObjectLiterals.add(n); } else {
+}
+} else if (c == '/' && getLastChar() == '/') {      append(" ");
+boolean maybeEscaped = false;
+if (assign.maybeAliased) { maybeEscaped = true; } }  if ((assignedToUnknownValue || maybeEscaped) && hasPropertyAssign) {
+this.maybeAliased = NodeUtil.isExpressionResultUsed(assignNode);
+
+int lineBaseOffset = 1; if (generator instanceof SourceMapGeneratorV1 || generator instanceof SourceMapGeneratorV2) { lineBaseOffset = 0; }
+new FilePosition(node.getLineno() - lineBaseOffset, node.getCharno()),
+.setLineNumber(entry.getSourceLine() + 1) .setColumnPosition(entry.getSourceColumn() + 1);
+if (inferred && rhsValue != null && rhsValue.isFunction()) {  if (info != null) { inferred = false; } else if (!scope.isDeclared(qName, false) && n.isUnscopedQualifiedName()) { inferred = false; }
+
+nameStack.push(renamer); } break;  case Token.LP: { Renamer renamer = nameStack.peek().forChildScope();
+for (Node c = n.getFirstChild(); c != null; c = c.getNext()) { String name = c.getString(); renamer.addDeclaredName(name); }
+Node functionBody = n.getNext(); findDeclaredNames(functionBody, null, renamer);
+nameStack.pop(); break;  case Token.LP:    break;
+if (right.getNext() != null || !NodeUtil.isImmutableValue(right)) {
+if (right != null && right.getType() == Token.STRING && ",".equals(right.getString())) {  n.removeChild(right); reportCodeChange(); }
+if ((long) x == x && !isNegativeZero(x)) {
+return len > 0 && s.charAt(0) != '0';
+if (nodes.isEmpty()) { replacement = new Node(Token.TRUE); } else {
+}
+ObjectType qVarType = ObjectType.cast(qVar.getType()); if (qVarType != null && rhsValue != null && rhsValue.getType() == Token.OBJECTLIT) { typeRegistry.resetImplicitPrototype( rhsValue.getJSType(), qVarType.getImplicitPrototype()); } else if (!qVar.isTypeInferred()) {
+
+PrototypeObjectType oldPrototype = this.prototype; boolean replacedPrototype = oldPrototype != null;
+if (oldPrototype != null) {   oldPrototype.setOwnerFunction(null); }
+return NodeUtil.isFunctionExpression(n) && !NodeUtil.isGetOrSetKey(n.getParent());
+if (pos >= js.length()) {
+} else { return js.substring(pos, js.length()); }
+if (target != null && target.getType() == Token.STRING) {
+if (NodeUtil.isName(lhs)) {
+} else { computeGenKill(lhs, gen, kill, conditional); }
+if (options.checkGlobalThisLevel.isOn() && !options.disables(DiagnosticGroups.GLOBAL_THIS)) {
+case Token.VOID: return TernaryValue.FALSE;
+if (!mayHaveSideEffects(n.getFirstChild())) {
+} break;
+if (nameNode.getFirstChild().getType() == Token.NAME) { String namespaceName = nameNode.getFirstChild().getString(); if (namespaceName.equals("Math")) { return false; } }
+&& 0 <= charno && charno <= sourceExcerpt.length()) {
+&& 0 <= charno && charno <= sourceExcerpt.length()) {
+String code = toSource(root, sourceMap, inputSeqNum == 0);
+return toSource(n, null, true); }     private String toSource(Node n, SourceMap sourceMap, boolean firstOutput) {
+builder.setTagAsStrict(firstOutput &&
+case '\0': sb.append("\\000"); break;
+} else {
+typeable = false;
+&& assign.getParent().getType() == Token.EXPR_RESULT) {
+}
+
+restoreLookAhead(token);
+restoreLookAhead(token);
+if (functionType.isOrdinaryFunction() && !functionType.getTypeOfThis().isUnknownType() && !functionType.getTypeOfThis().isNativeObjectType() && !(child.getType() == Token.GETELEM || child.getType() == Token.GETPROP)) { report(t, n, EXPECTED_THIS_TYPE, functionType.toString()); }
+jsDocParameter.getJSType(), false);
+boolean isOverride = parent.getJSDocInfo() != null &&
+new RenameLabels(compiler, new LabelNameSupplier(idSupplier), false) .process(null, fnNode);
+if (li.referenced || !removeUnused) {
+if (c > 0x1f && c < 0x7f) {
+int lhType = getNormalizedNodeType(left); int rhType = getNormalizedNodeType(right);
+private int getNormalizedNodeType(Node n) { int type = n.getType(); if (type == Token.NOT) { TernaryValue value = NodeUtil.getPureBooleanValue(n); switch (value) { case TRUE: return Token.TRUE; case FALSE: return Token.FALSE; } } return type; }
+if (rawJsString.contains("\u000b")) {
+return null; }
+return TernaryValue.UNKNOWN;
+if (n.getNext() != null) { state = isVariableReadBeforeKill( n.getNext(), variable); if (state == VariableLiveness.KILL) { state = VariableLiveness.MAYBE_LIVE; } } break;
+if (n.getNext() != null && n.getNext().getNext() != null) { state = checkHookBranchReadBeforeKill( n.getNext(), n.getNext().getNext(), variable); } break;
+
+if (state != VariableLiveness.MAYBE_LIVE) { break; } } }
+
+if (ControlFlowGraph.isEnteringNewCfgNode(n)) { return VariableLiveness.MAYBE_LIVE; }
+VariableLiveness v1 = isVariableReadBeforeKill( n.getFirstChild(), variable); VariableLiveness v2 = isVariableReadBeforeKill( n.getLastChild(), variable);   if (v1 != VariableLiveness.MAYBE_LIVE) { return v1; } else if (v2 == VariableLiveness.READ) { return VariableLiveness.READ; } else { return VariableLiveness.MAYBE_LIVE; }
+VariableLiveness first = isVariableReadBeforeKill( n.getFirstChild(), variable); if (first != VariableLiveness.MAYBE_LIVE) { return first; }
+
+
+case '\0': sb.append("\\0"); break;
+
+
+compiler.reportCodeChange();
+.traverseRoots(externs, root);
+case Token.DELPROP:
+case Token.DELPROP:
+int functionType = functionNode.getFunctionType(); if (functionType != FunctionNode.FUNCTION_EXPRESSION) { errorReporter.error( "unnamed function statement", sourceName, functionNode.getLineno(), "", 0); }
+return isNoType() || isNoObjectType() || isNoResolvedType() || (registry.getNativeFunctionType( JSTypeNative.LEAST_FUNCTION_TYPE) == this);
+String param = null; try { param = params.getParameter(0); } catch (CmdLineException e) {}
+Node target = assign.getFirstChild(); if (!validAssignmentTarget(target)) { errorReporter.error( "invalid assignment target", sourceName, target.getLineno(), "", 0); }
+if (type == Token.INC || type == Token.DEC) { if (!validAssignmentTarget(operand)) { String msg = (type == Token.INC) ? "invalid increment target" : "invalid decrement target"; errorReporter.error( msg, sourceName, operand.getLineno(), "", 0); } }
+private boolean validAssignmentTarget(Node target) { switch (target.getType()) { case Token.NAME: case Token.GETPROP: case Token.GETELEM: return true; } return false; }
+
+
+Node fallThrough = computeFollowing(n);
+while (next != null && next.getType() == Token.BLOCK) { if (next.hasChildren()) { next = next.getFirstChild(); } else { next = computeFollowing(next); } }
+return false;
+if (maybeExpr.getType() == Token.EXPR_RESULT) {       if (maybeExpr.getFirstChild().getType() == Token.CALL) { Node calledFn = maybeExpr.getFirstChild().getFirstChild();
+if (calledFn.getType() == Token.GETELEM) { return false; } else if (calledFn.getType() == Token.GETPROP && calledFn.getLastChild().getString().startsWith("on")) { return false; } }  return true; } return false;
+Preconditions.checkState(n.getParent().getType() == Token.ASSIGN);    Node rhs = n.getNext(); VariableLiveness state = isVariableReadBeforeKill(rhs, variable); if (state == VariableLiveness.READ) { return state; }
+if (aliasingGets > 0) {
+if (rvalue != null && rvalue.getType() == Token.FUNCTION) { checkForHosedThisReferences(rvalue, refName.docInfo, refName); }
+if (maybeTypeOfThis != null) { maybeTypeOfThis = maybeTypeOfThis.restrictByNotNullOrUndefined(); }
+if (!type.restrictByNotNullOrUndefined().isSubtype(
+Node gramps = parent.getParent(); if (NodeUtil.isObjectLitKey(parent, gramps)) { JSDocInfo maybeLends = gramps.getJSDocInfo(); if (maybeLends != null && maybeLends.getLendsName() != null && maybeLends.getLendsName().endsWith(".prototype")) { return false; } }
+int indexOfDot = namespace.lastIndexOf('.');
+int indexOfDot = namespace.lastIndexOf('.');
+case Token.ADD:
+case Token.DIV: case Token.EQ: case Token.GE: case Token.GT: case Token.LE: case Token.LSH: case Token.LT: case Token.MOD: case Token.MUL: case Token.NE: case Token.RSH: case Token.SHEQ: case Token.SHNE: case Token.SUB: case Token.URSH: return isValidDefineValue(val.getFirstChild(), defines) && isValidDefineValue(val.getLastChild(), defines);
+case Token.POS:
+if (n.getType() == Token.GETPROP && !scope.isGlobal() && isQnameRootedInGlobalScope(n)) { Scope globalScope = scope.getGlobalScope();    if (!globalScope.isDeclared(variableName, false)) { scopeToDeclareIn = scope.getGlobalScope(); } }
+(parameters.hasNext() || parameter != null && parameter.isVarArgs())) {   if (parameters.hasNext()) {
+}
+long lvalLong = lvalInt & 0xffffffffL; result = lvalLong >>> rvalInt;
+for (BasicBlock block = ref.getBasicBlock(); block != null; block = block.getParent()) { if (block.isFunction) { break; } else if (block.isLoop) { return false; } }
+private final boolean isFunction;     private final boolean isLoop;
+this.isFunction = root.getType() == Token.FUNCTION;  if (root.getParent() != null) { int pType = root.getParent().getType(); this.isLoop = pType == Token.DO || pType == Token.WHILE || pType == Token.FOR; } else { this.isLoop = false; }
+jsDoc.isInterface() ||
+if (NodeUtil.isGet(lhs)) {
+Node llhs = lhs.getFirstChild(); if (llhs.getType() == Token.GETPROP && llhs.getLastChild().getString().equals("prototype")) {
+}
+int pType = parent.getType(); if (!(pType == Token.BLOCK || pType == Token.SCRIPT || pType == Token.NAME || pType == Token.ASSIGN)) { return false; }
+return parent != null && NodeUtil.isGet(parent);
+options.closurePass = flags.process_closure_primitives;
+removeDuplicateDeclarations(root);
+
+if (foundType == null) { ObjectType maybeType = ObjectType.cast( registry.getGreatestSubtypeWithProperty(type, field));
+if (maybeType != null && maybeType.hasOwnProperty(field)) { foundType = maybeType; } }
+case Token.INSTANCEOF:
+if (!result.isNoType()) {
+StringBuilder sb = null;
+if (sb == null) { sb = new StringBuilder(); } else {
+if (sb != null) {
+sb = null;
+if (sb != null) {
+
+
+Preconditions.checkNotNull(declaration); if (declaration.getTwin() != null) { return false; }
+options.setWarningLevel(JsMessageVisitor.MSG_CONVENTIONS, CheckLevel.OFF);
+private final Set<Node> injectedDecls = Sets.newHashSet();
+injectedDecls.clear();
+injectedDecls.add(newDecl.getFirstChild());
+if (info != null && !injectedDecls.contains(n)) {
+if (token == JsDocToken.QMARK) { return newNode(Token.QMARK); } else { return parseBasicTypeExpression(token); }
+if (n == null) { throw new RuntimeException("node is not a child"); }
+boolean isFunctionDecl = NodeUtil.isFunctionDeclaration(parent);
+} else if (isVar || isFunctionDecl) { boolean isHoisted = NodeUtil.isHoistedFunctionDeclaration(parent);
+Node value = v.getInitialValue() != null ? v.getInitialValue() :
+Node varNode = null;
+if (isFunctionDecl) {  Node existingName = v.getNameNode();         Node newName = IR.name("").useSourceInfoFrom(existingName); value.replaceChild(existingName, newName);  varNode = IR.var(existingName).useSourceInfoFrom(existingName); grandparent.replaceChild(parent, varNode); } else { if (value != null) {
+value.detachFromParent(); } varNode = parent; }
+if (isHoisted) { grandparent.addChildToFront(newDecl); } else {
+}
+return topType.isAllType() ? getNativeType(ARRAY_TYPE) : topType;
+Map<TemplateType, JSType> inferred = Maps.filterKeys( inferTemplateTypesFromParameters(fnType, n), new Predicate<TemplateType>() {  @Override public boolean apply(TemplateType key) { return keys.contains(key); }} );
+if (provided != null || requiresLevel.isOn()) {
+} else if (!(parent.isCall() && parent.getFirstChild() == n)) {
+
+
+boolean hasSideEffects = false; if (block.hasChildren()) { Preconditions.checkState(block.hasOneChild()); Node stmt = block.getFirstChild(); if (stmt.isReturn()) { hasSideEffects = NodeUtil.mayHaveSideEffects( stmt.getFirstChild(), compiler); } }
+if (hasSideEffects && NodeUtil.canBeSideEffected(cArg)) { return CanInlineResult.NO; }
+JSType type = getJSType(n); if (dereference) { ObjectType dereferenced = type.dereference(); if (dereferenced != null) { type = dereferenced; } }   if (type.isFunctionPrototypeType() || (type.toObjectType() != null && type.toObjectType().getConstructor() != null)) { return type.toString(); }
+
+if (child.isQuotedString()) { continue; }
+case Token.CATCH:
+if (ref.getSymbol().getScope() != ref.scope) { return false; }
+referenceInfo.isAssignedOnceInLifetime() &&    (isInlineableDeclaredConstant(v, referenceInfo) || referenceInfo.isOnlyAssignmentSameScopeAsDeclaration())) {
+Pattern p = Pattern.compile("(/|(\n[ \t]*))\\*[ \t]*@[a-zA-Z]"); if (p.matcher(comment.getValue()).find()) {
+Context rhsContext = getContextForNoInOperator(context);
+while (node.isGetProp()) {
+}
+if (fnType != null && fnType.hasInstanceType()) {
+
+if (nextCfgNode == fallThrough && !inFinally(n.getParent(), n)) {
+private boolean inFinally(Node parent, Node child) { if (parent == null || parent.isFunction()) { return false; } else if (NodeUtil.isTryFinallyNode(parent, child)) { return true; } else { return inFinally(parent.getParent(), parent); } }
+if (len == 0) { return false; }
+return len == 1 || s.charAt(0) != '0';
+while (first.isCast()) { first = first.getFirstChild(); }
+if (!name.inExterns && name.globalSets == 1 && name.localSets == 0 &&
+Character.isIdentifierIgnorable(s.charAt(0)) ||
+if (Character.isIdentifierIgnorable(s.charAt(i)) ||
+!mayEffectMutableState(lhs) && (!mayHaveSideEffects(cond) || (thenOp.isAssign() && thenOp.getFirstChild().isName()))) {
+unreadToken = NO_UNREAD_TOKEN;
+if (dataset == null) {
+long s = getDataItem(this.maxMiddleIndex).getPeriod().getStart()
+long e = getDataItem(this.maxMiddleIndex).getPeriod().getEnd()
+if (epsilon == 0.0 && FastMath.abs(q1) < maxDenominator) { break; }
+if (epsilon == 0.0 && FastMath.abs(q1) < maxDenominator) { break; }
+return getSampleSize() * (getNumberOfSuccesses() / (double) getPopulationSize());
+if (len == 1) {
+return a[0] * b[0]; }
+if (v1D == null) { return null; }
+if (v2D == null) { return null; }
+return INF;
+
+incrementIterationCount();
+stop = checker.converged(getIterations(), previous, current);
+
+incrementIterationCount();
+if (checker.converged(getIterations(), previous, current)) {
+if (getIterations() % n == 0 ||
+if (getIterations() > 0) {
+incrementIterationCount();
+
+incrementIterationCount();
+converged = checker.converged(getIterations(), previous, current);
+incrementIterationCount();
+iterations = new Incrementor(Integer.MAX_VALUE, new MaxIterCallback());
+
+incrementIterationCount();
+if (checker.converged(getIterations(), previous, current)) {
+for (final EventState state : eventsStates) { state.stepAccepted(eventT, eventY); isLastStep = isLastStep || state.stop(); }
+
+boolean needReset = false; for (final EventState state : eventsStates) { needReset =  needReset || state.reset(eventT, eventY); }
+
+public Object[] sample(int sampleSize) throws NotStrictlyPositiveException {
+final Object[] out = new Object[sampleSize];
+final Line reverted = new Line(this); reverted.direction = reverted.direction.negate();
+result[resultOffset] = FastMath.atan2(y[yOffset], x[xOffset]);
+return FastMath.pow(2 * FastMath.PI, -0.5 * dim) *
+import java.io.Serializable;
+implements RandomGenerator, Serializable {
+private static final long serialVersionUID = 20130104L;
+if (m instanceof DiagonalMatrix) { final int dim = m.getRowDimension(); final RealMatrix sqrtM = new DiagonalMatrix(dim); for (int i = 0; i < dim; i++) { sqrtM.setEntry(i, i, FastMath.sqrt(m.getEntry(i, i))); } return sqrtM; } else {
+}
+if (m instanceof DiagonalMatrix) { final int dim = m.getRowDimension(); final RealMatrix sqrtM = new DiagonalMatrix(dim); for (int i = 0; i < dim; i++) { sqrtM.setEntry(i, i, FastMath.sqrt(m.getEntry(i, i))); } return sqrtM; } else {
+}
+weightMatrix = new DiagonalMatrix(weight);
+private static final double TWO_POWER_53 = 2 * TWO_POWER_52;
+if (y >= TWO_POWER_53 || y <= -TWO_POWER_53) {
+private static final double LOG_MAX_VALUE = StrictMath.log(Double.MAX_VALUE);
+if (x >= LOG_MAX_VALUE) {
+final double t = exp(0.5 * x); return (0.5 * t) * t; } else {
+} else if (x < -20) { if (x <= -LOG_MAX_VALUE) {
+final double t = exp(-0.5 * x); return (0.5 * t) * t; } else {
+}
+if (x >= LOG_MAX_VALUE) {
+final double t = exp(0.5 * x); return (0.5 * t) * t; } else {
+} else if (x < -20) { if (x <= -LOG_MAX_VALUE) {
+final double t = exp(-0.5 * x); return (-0.5 * t) * t; } else {
+}
+if (x >= 0 && x < RADIX) {
+} else { return multiply(newInstance(x)); }
+res[i] = x[i] / diff;
+res[i] = diff * x[i];
+final double[] bLoEnc = encode(boundaries[0]); final double[] bHiEnc = encode(boundaries[1]);
+if (x[i] < bLoEnc[i]) {
+if (x[i] > bHiEnc[i]) {
+for (int i = 0; i < lB.length; i++) { if (Double.isInfinite(boundaries[1][i] - boundaries[0][i])) { final double max = Double.MAX_VALUE + boundaries[0][i]; final NumberIsTooLargeException e = new NumberIsTooLargeException(boundaries[1][i], max, true); e.getContext().addMessage(LocalizedFormats.OVERFLOW); e.getContext().addMessage(LocalizedFormats.INDEX, i);  throw e; } }
+return boundaries != null && isRepairMode ? decode(repair(x)) :
+
+int swapR = r;
+int isr = index[swapR]; if (c[ii][ii] > c[isr][isr]) { swapR = i;
+if (swapR != r) { final int tmpIndex    = index[r]; index[r]              = index[swapR]; index[swapR]          = tmpIndex; final double[] tmpRow = b[r]; b[r]                  = b[swapR]; b[swapR]              = tmpRow;
+final double inverse2 = 1 / c[ir][ir];
+c[ii][ii] -= c[ii][ir] * c[ii][ir] * inverse2;
+return true;
+return false;
+UnivariatePointValuePair best = current;
+best = best(best, best(current, previous, isMinim), isMinim);
+return best;
+return best(best,
+isMinim),
+return best(current, previous, isMinim);
+return best(current, previous, isMinim);
+if (c2 == 0) {
+throw new MathIllegalStateException(LocalizedFormats.ZERO_DENOMINATOR); }
+if (FastMath.abs(a0) > overflow) {
+if ((FastMath.abs(p2) > overflow) || (FastMath.abs(q2) > overflow)) {
+return 100 * doubleValue();
+if (tableau.getNumArtificialVariables() > 0) {
+}           if (getIterations() < getMaxIterations() / 2) {
+}
+final int n = getDimension(); for (int i = 0; i < n; i++) { res.setEntry(i, this.getEntry(i) / v.getEntry(i));
+if (v.isNaN() || v.isInfinite()) { final int n = getDimension(); for (int i = 0; i < n; i++) { final double y = v.getEntry(i); if (Double.isNaN(y)) { res.setEntry(i, Double.NaN); } else if (Double.isInfinite(y)) { final double x = this.getEntry(i); res.setEntry(i, x * y); } } }
+final double n1n2prod = n1 * n2;
+
+double dN = a + b * dPrev; if (Precision.equals(dN, 0.0, small)) { dN = small; } double cN = a + b / cPrev; if (Precision.equals(cN, 0.0, small)) { cN = small;
+dN = 1 / dN; final double deltaN = cN * dN; hN = hPrev * deltaN;
+dPrev = dN; cPrev = cN; hPrev = hN;
+if (tree.getCut() == null && (Boolean) tree.getAttribute()) {
+if (Precision.compareTo(entry, 0d, epsilon) > 0) {
+return getChromosomes().iterator();
+setElitismRate(elitismRate);
+setElitismRate(elitismRate);
+if (Double.isNaN(result)) {
+int shift = Math.max(numerator.bitLength(), denominator.bitLength()) - Double.MAX_EXPONENT; result = numerator.shiftRight(shift).doubleValue() / denominator.shiftRight(shift).doubleValue(); }
+if (Double.isNaN(result)) {
+int shift = Math.max(numerator.bitLength(), denominator.bitLength()) - Float.MAX_EXPONENT; result = numerator.shiftRight(shift).floatValue() / denominator.shiftRight(shift).floatValue(); }
+if (isNaN || Double.isInfinite(real)) { return NaN; } if (imaginary > 20.0) { return createComplex(0.0, 1.0); } if (imaginary < -20.0) { return createComplex(0.0, -1.0);
+if (isNaN || Double.isInfinite(imaginary)) { return NaN; } if (real > 20.0) { return createComplex(1.0, 0.0); } if (real < -20.0) { return createComplex(-1.0, 0.0);
+} final int iptMinus1 = ipt - 1; final int jptMinus1 = jpt - 1;
+
+if (forward) { if (stepStart + stepSize >= t) { stepSize = t - stepStart; } } else { if (stepStart + stepSize <= t) { stepSize = t - stepStart; } }
+final int p = agingA - MAXIMAL_AGING; final double weightA = (1 << p) - 1; final double weightB = p + 1; targetY = (weightA * yA - weightB * REDUCTION_FACTOR * yB) / (weightA + weightB);
+final int p = agingB - MAXIMAL_AGING; final double weightA = p + 1; final double weightB = (1 << p) - 1; targetY = (weightB * yB - weightA * REDUCTION_FACTOR * yA) / (weightA + weightB);
+for (int i = begin; i < begin + length; i++) {
+if (basicRow != null && basicRow == 0) {
+coefficients[i] = 0; } else if (basicRows.contains(basicRow)) {
+if (meanImpl != mean) {
+if (varianceImpl != variance) {
+if (geoMeanImpl != geoMean) {
+
+for (final EventState remaining : occuringEvents) { remaining.stepAccepted(eventT, eventY); }
+for (final EventState remaining : occuringEvents) { remaining.stepAccepted(eventT, eventY); }
+long lRow = (long) rowDimension; long lCol = (long) columnDimension; if (lRow * lCol >= (long) Integer.MAX_VALUE) { throw new NumberIsTooLargeException(lRow * lCol, Integer.MAX_VALUE, false); }
+return NaN;
+return NaN;
+private final transient boolean isZero;
+isZero = real == 0 && imaginary == 0;
+if (divisor.isZero) { return isZero ? NaN : INF;
+return isZero ? NaN : INF;
+if (x == x1) { throw new ConvergenceException(); }
+Iterator iter = entries.iterator();
+Iterator iter = entries.iterator();
+Iterator iter = entries.iterator();
+Iterator iter = entries.iterator();
+
+case REGULA_FALSI: if (x == x1) { final double delta = FastMath.max(rtol * FastMath.abs(x1), atol);
+x0 = 0.5 * (x0 + x1 - delta); f0 = computeObjectiveValue(x0); } break;
+throw new MathInternalError();
+final double inPlaneThreshold = 0.001; if (c <= inPlaneThreshold * k.getNorm() * u3.getNorm()) {
+if (c <= inPlaneThreshold * k.getNorm() * u2Prime.getNorm()) {
+if (c <= 0) {
+if (isNaN || rhs.isNaN) { return NaN; }
+if ((bits & 0x8000000000000000L) != 0) { sign = -1; }
+int cmp0 = compare(this, getZero()); if (cmp0 == 0) { return sign < 0 ? -0.0 : +0.0; } else if (cmp0 < 0) {
+final double n1 = v1.getNormSq(); final double n2 = v2.getNormSq(); if ((n1 * n2) < MathUtils.SAFE_MIN) { return ZERO; }    final int deltaExp = (FastMath.getExponent(n1) - FastMath.getExponent(n2)) / 4; final double x1    = FastMath.scalb(v1.x, -deltaExp); final double y1    = FastMath.scalb(v1.y, -deltaExp); final double z1    = FastMath.scalb(v1.z, -deltaExp); final double x2    = FastMath.scalb(v2.x,  deltaExp); final double y2    = FastMath.scalb(v2.y,  deltaExp); final double z2    = FastMath.scalb(v2.z,  deltaExp);         final double ratio = (x1 * x2 + y1 * y2 + z1 * z2) / FastMath.scalb(n2, 2 * deltaExp); final double rho   = FastMath.rint(256 * ratio) / 256;  final double x3 = x1 - rho * x2; final double y3 = y1 - rho * y2; final double z3 = z1 - rho * z2;   return new Vector3D(y3 * z2 - z3 * y2, z3 * x2 - x3 * z2, x3 * y2 - y3 * x2);
+indices[last] = index - count;
+double sum = 0;
+return fit(guess);
+return (a <= b) ? b : (Float.isNaN(a + b) ? Float.NaN : a);
+if (FastMath.abs(dev) > 40 * standardDeviation) { return dev < 0 ? 0.0d : 1.0d; }
+
+import org.apache.commons.math.exception.NotStrictlyPositiveException;
+throw new NotStrictlyPositiveException(LocalizedFormats.MEAN, p);
+return optimize(f, goal, min, max, min + 0.5 * (max - min));
+final double s = (i == 0) ? startValue : min + generator.nextDouble() * (max - min); optima[i] = optimizer.optimize(f, goal, min, max, s);
+return equals(x, y, 1);
+double[] oldObj  = new double[rows]; double[] qtf     = new double[rows];
+for (int i=0;i<rows;i++) { qtf[i]=residuals[i]; }
+qTy(qtf);
+sum += jacobian[i][pj] * qtf[i];
+updateResidualsAndCost(); current = new VectorialPointValuePair(point, objective);
+tmpVec    = objective; objective = oldObj; oldObj    = tmpVec;   determineLMParameter(qtf, delta, diag, work1, work2, work3);
+
+current = new VectorialPointValuePair(point, objective);
+if (checker != null) {
+if (checker.converged(getIterations(), previous, current)) { return current; } }
+tmpVec    = objective; objective = oldObj; oldObj    = tmpVec;
+
+return Math.sqrt(getChiSquare() / rows);
+chiSquare += residual * residual * residualsWeights[i];
+setMaxEvaluations(1000);
+setAbsoluteAccuracy(1e-11); setRelativeAccuracy(1e-9);
+
+getMin(), getStartValue(), getMax(),
+
+
+double fx = computeObjectiveValue(x); if (!isMinim) {
+while (true) {
+double fu = computeObjectiveValue(u); if (!isMinim) {
+setFunctionValue(isMinim ? fx : -fx);
+incrementIterationsCounter(); }
+return optimaValues[0];
+return optima[0];
+setConvergenceChecker(null);
+VectorialPointValuePair current = new VectorialPointValuePair(point, objective);
+VectorialPointValuePair previous = current;
+return current;
+current = new VectorialPointValuePair(point, objective);
+if (checker != null) {
+if (checker.converged(getIterations(), previous, current)) { return current; } } else {
+return current;
+}
+out[i][j] = 2 * tDistribution.cumulativeProbability(-t);
+return solve(f, min, max);
+interpolator.storeTime(stepStart); System.arraycopy(y, 0, yTmp, 0, y0.length); stepSize = 0;
+interpolator.storeTime(stepStart); System.arraycopy(y, 0, yTmp, 0, y0.length); hNew     = 0; stepSize = 0;
+setResult(min, 0);
+setResult(max, 0);
+if (yMin * yMax > 0) { throw MathRuntimeException.createIllegalArgumentException( NON_BRACKETING_MESSAGE, min, max, yMin, yMax); }
+final double[] scale = new double[y0.length];
+for (int i = 0; i < scale.length; ++i) { scale[i] = scalAbsoluteTolerance + scalRelativeTolerance * Math.abs(y[i]); }
+for (int i = 0; i < scale.length; ++i) { scale[i] = vecAbsoluteTolerance[i] + vecRelativeTolerance[i] * Math.abs(y[i]); }
+return getPct((Comparable<?>) v);
+eigenDecomposition.getV().getSubMatrix(0, n - 1, 0, p - 1);
+for (int i = 0; i < p; ++i) {
+if (i < n - 1) {
+} else { for (int j = 0; j < p; ++j) { wi[j] = mi * ei0[j] / singularValues[j]; } }
+
+eigenDecomposition.getV().getSubMatrix(0, m - 1, 0, p - 1);
+for (int i = 0; i < p; ++i) {
+if (i < m - 1) {
+} else { for (int j = 0; j < p; ++j) { wi[j] = mi * ei0[j] / singularValues[j]; } }
+
+max = Math.max(max, Math.abs(a));
+
+if (ga * gb > 0) {        final double epsilon = (forward ? 0.25 : -0.25) * convergence; for (int k = 0; (k < 4) && (ga * gb > 0); ++k) { ta += epsilon; interpolator.setInterpolatedTime(ta); ga = handler.g(ta, interpolator.getInterpolatedState()); } if (ga * gb > 0) {  throw MathRuntimeException.createInternalError(null); } }
+double sum = 0;
+final double dp = p1[i] - p2[i];
+int j = 4 * (n - 1);
+upperSpectra = Math.max(upperSpectra, upper);
+for (int i = 4 * i0; i < 4 * n0 - 16; i += 4) { if ((work[i + 3] <= TOLERANCE_2 * work[i]) ||
+if (end - start > 3) {
+if (MathUtils.compareTo(entry, 0, epsilon) > 0) {
+int start = ignoreObjectiveRows ? getNumObjectiveFunctions() : 0;
+Integer negativeVarBasicRow = getBasicRowForSolution(getNegativeDecisionVariableOffset());
+Integer basicRow = getBasicRowForSolution(getNumObjectiveFunctions() + i);
+final RealConvergenceChecker checker = getConvergenceChecker();
+return; }
+final int iter = getIterations(); boolean converged = true; for (int i = 0; i < simplex.length; ++i) { converged &= checker.converged(iter, original[i], simplex[i]); } if (converged) {
+if (fa * fb > 0.0 ) {
+
+if (ltI[i] < absolutePositivityThreshold) { throw new NotPositiveDefiniteMatrixException(); }
+if (MathUtils.equals(getEntry(i, col), 1.0, epsilon) && (row == null)) {
+} else if (!MathUtils.equals(getEntry(i, col), 0.0, epsilon)) {
+
+Set<Integer> basicRows = new HashSet<Integer>();
+if (basicRows.contains(basicRow)) {
+coefficients[i] = 0; } else { basicRows.add(basicRow);
+
+if (v instanceof Comparable<?>){
+} else { throw new IllegalArgumentException("Object must implement Comparable"); }
+addValue((Comparable<?>) v); }            public void addValue(Comparable<?>v){
+long nOd = ((long) numerator) * object.denominator; long dOn = ((long) denominator) * object.numerator;
+if (k > n / 2) return binomialCoefficient(n, n - k);       long result = 1; if (n <= 61) {  for (int j = 1, i = n - k + 1; j <= k; i++, j++) { result = result * i / j; } } else if (n <= 66) {   for (int j = 1, i = n - k + 1; j <= k; i++, j++) {       long d = gcd(i, j); result = (result / (j / d)) * (i / d); } } else {    for (int j = 1, i = n - k + 1; j <= k; i++, j++) { long d = gcd(i, j); result = mulAndCheck((result / (j / d)), (i / d)); } }
+if (n < k) { throw new IllegalArgumentException( "must have n >= k for binomial coefficient (n,k)"); } if (n < 0) { throw new IllegalArgumentException( "must have n >= 0 for binomial coefficient (n,k)"); } if ((n == k) || (k == 0)) { return 1d; } if ((k == 1) || (k == n - 1)) { return n; } if (k > n/2) { return binomialCoefficientDouble(n, n - k); } if (n < 67) { return binomialCoefficient(n,k); }  double result = 1d; for (int i = 1; i <= k; i++) { result *= (double)(n - k + i) / (double)i; }
+return Math.floor(result + 0.5);
+if (n < 67) { return Math.log(binomialCoefficient(n,k)); }      if (n < 1030) { return Math.log(binomialCoefficientDouble(n, k)); }
+if (n < 0) { throw new IllegalArgumentException("must have n >= 0 for n!"); } if (n > 20) {
+if (n < 21) { return factorial(n); }
+} if (n < 21) { return Math.log(factorial(n));
+if ((u == 0) || (v == 0)) {
+double ret = 1.0;
+if (d > 2.0) {
+}
+ret = (real == rhs.real) && (imaginary == rhs.imaginary);
+if (sign > 0) {  if (Math.abs(yMin) <= functionValueAccuracy) { setResult(min, 0); ret = min; } else if (Math.abs(yMax) <= functionValueAccuracy) { setResult(max, 0); ret = max; } else {
+} } else if (sign < 0){  ret = solve(min, yMin, max, yMax, min, yMin);
+if (yMin == 0.0) { ret = min; } else { ret = max; }
+final BigDecimal[] out = new BigDecimal[nRows];
+final double[] out = new double[nRows];
+if ((u == Integer.MIN_VALUE) || (v == Integer.MIN_VALUE)) { throw MathRuntimeException.createArithmeticException( "overflow: gcd({0}, {1}) is 2^31", new Object[] { p, q }); }
+if (lcm == Integer.MIN_VALUE){ throw new ArithmeticException("overflow: lcm is 2^31"); }
+final int cols = problem.getUnboundParameters().length;
+int p = problem.getUnboundParameters().length;
+double[] errors = new double[problem.getUnboundParameters().length];
+if ((startIndex >= source.length()) || (endIndex > source.length()) ||
+double sumExpected = 0d; double sumObserved = 0d; for (int i = 0; i < observed.length; i++) { sumExpected += expected[i]; sumObserved += observed[i]; } double ratio = 1.0d; boolean rescale = false; if (Math.abs(sumExpected - sumObserved) > 10E-6) { ratio = sumObserved / sumExpected; rescale = true; }
+if (rescale) { dev = ((double) observed[i] - ratio * expected[i]); sumSq += dev * dev / (ratio * expected[i]); } else {
+}
+try {
+} catch (MaxIterationsExceededException ex) { if (x < (mean - 20 * standardDeviation)) { return 0.0d; } else if (x > (mean + 20 * standardDeviation)) { return 1.0d; } else { throw ex; } }
+private static final double DEFAULT_EPSILON = 10e-15;
+return Math.max(0d, sumYY - sumXY * sumXY / sumXX);
+if (num.intValue() < 0) {  pos.setIndex(initialIndex); return null; }
+if (den.intValue() < 0) {  pos.setIndex(initialIndex); return null; }
+if (loopUnitField.isSupported() == false) { if (lastUnitField.isSupported()) { throw new IllegalArgumentException("Types array must be in order largest-smallest: " + types[i - 1].getName() + " < " + loopType.getName()); } else { throw new IllegalArgumentException("Types array must not contain duplicate unsupported: " + types[i - 1].getName() + " and " + loopType.getName()); } }
+} else if (compare == 0 && lastUnitField.equals(loopUnitField)) {
+
+if (compare < 0) {
+if (fieldType.getRangeDurationType() == null) { break; }
+if (durationField.isSupported()) { return 1; }
+if (amount != 0) {
+}
+if (years != 0) {
+}
+if (weekyears != 0) {
+}
+if (months != 0) {
+}
+if (weeks != 0) {
+}
+if (days != 0) {
+}
+if (hours != 0) {
+}
+if (minutes != 0) {
+}
+if (seconds != 0) {
+}
+if (millis != 0) {
+}
+Partial newPartial = new Partial(newTypes, newValues, iChronology);
+long totalMonths = years * 12L + months; if (type.isSupported(DurationFieldType.YEARS_TYPE)) { int normalizedYears = FieldUtils.safeToInt(totalMonths / 12); result = result.withYears(normalizedYears); totalMonths = totalMonths - (normalizedYears * 12);
+if (type.isSupported(DurationFieldType.MONTHS_TYPE)) { int normalizedMonths = FieldUtils.safeToInt(totalMonths); result = result.withMonths(normalizedMonths); totalMonths = totalMonths - normalizedMonths;
+if (totalMonths != 0) { throw new UnsupportedOperationException("Unable to normalize as PeriodType is missing either years or months but period has a month/year amount: " + toString()); }
+LocalDate cutoverDate = new LocalDate(cutoverInstant.getMillis(), GregorianChronology.getInstance(zone)); if (cutoverDate.getYear() <= 0) { throw new IllegalArgumentException("Cutover too early. Must be on or after 0001-01-01."); }
+if (iConvertByWeekyear) { int wyear = iGregorianChronology.weekyear().get(instant); if (wyear <= 0) { instant = iGregorianChronology.weekyear().add(instant, -1); } } else { int year = iGregorianChronology.year().get(instant); if (year <= 0) { instant = iGregorianChronology.year().add(instant, -1); } }
+if (iConvertByWeekyear) { int wyear = iGregorianChronology.weekyear().get(instant); if (wyear <= 0) { instant = iGregorianChronology.weekyear().add(instant, -1); } } else { int year = iGregorianChronology.year().get(instant); if (year <= 0) { instant = iGregorianChronology.year().add(instant, -1); } }
+int defaultYear = DateTimeUtils.getChronology(chrono).year().get(instantMillis);
+
+if (minutesOffset < -59 || minutesOffset > 59) {
+} if (hoursOffset > 0 && minutesOffset < 0) { throw new IllegalArgumentException("Positive hours must not have negative minutes: " + minutesOffset);
+minutesOffset = hoursInMinutes - Math.abs(minutesOffset);
+if (hoursOffset < -23 || hoursOffset > 23) { throw new IllegalArgumentException("Hours out of range: " + hoursOffset); }
+int hoursInMinutes = hoursOffset * 60;
+minutesOffset = hoursInMinutes - minutesOffset;
+minutesOffset = hoursInMinutes + minutesOffset;
+if (millisOffset < -MAX_MILLIS || millisOffset > MAX_MILLIS) { throw new IllegalArgumentException("Millis out of range: " + millisOffset); }
+private static final long START_1972 = 2L * 365L * 86400L * 1000L;
+int[] values = chrono.get(zeroInstance, chrono.set(start, START_1972), chrono.set(end, START_1972));
+static ThreadLocal<Boolean> cVerbose = new ThreadLocal<Boolean>() { protected Boolean initialValue() { return Boolean.FALSE; } };
+int era = calendar.get(Calendar.ERA);
+(era == GregorianCalendar.AD ? yearOfEra : 1 - yearOfEra),
+if (date.getTime() < 0) {
+GregorianCalendar cal = new GregorianCalendar(); cal.setTime(date); return fromCalendarFields(cal); }
+int era = calendar.get(Calendar.ERA);
+(era == GregorianCalendar.AD ? yearOfEra : 1 - yearOfEra),
+if (date.getTime() < 0) {
+GregorianCalendar cal = new GregorianCalendar(); cal.setTime(date); return fromCalendarFields(cal); }
+sum = (valueLong < 0 ? Math.max(sum, 5) : Math.max(sum, 4));
+int bufLen = buf.length();
+if (valueLong < 0 && valueLong > -DateTimeConstants.MILLIS_PER_SECOND) { buf.insert(bufLen, '-'); }
+if (partial.size() > 0 && partial.getFieldType(0).equals(DateTimeFieldType.monthOfYear()) && fieldIndex == 0) {  int curMonth0 = partial.getValue(0) - 1; int newMonth = ((curMonth0 + (valueToAdd % 12) + 12) % 12) + 1; return set(partial, 0, values, newMonth); }
+if (val1 == Long.MIN_VALUE) { throw new ArithmeticException("Multiplication overflows a long: " + val1 + " * " + val2); }
+instantLocal, chrono, iLocale, iPivotYear, chrono.year().get(instantLocal));
+long instantBefore = instant - 3 * DateTimeConstants.MILLIS_PER_HOUR; long instantAfter = instant + 3 * DateTimeConstants.MILLIS_PER_HOUR; long offsetBefore = getOffset(instantBefore); long offsetAfter = getOffset(instantAfter); if (offsetBefore <= offsetAfter) {
+long diff = offsetBefore - offsetAfter; long transition = nextTransition(instantBefore); long overlapStart = transition - diff; long overlapEnd = transition + diff; if (instant < overlapStart || instant >= overlapEnd) { return instant; }   long afterStart = instant - overlapStart; if (afterStart >= diff) {
+return earlierOrLater ? instant : instant - diff; } else {
+return earlierOrLater ? instant + diff : instant; }
+try {
+} catch (IllegalFieldValueException ex) { if (monthOfYear != 2 || dayOfMonth != 29) { throw ex; } instant = iGregorianChronology.getDateTimeMillis (year, monthOfYear, 28, hourOfDay, minuteOfHour, secondOfMinute, millisOfSecond); if (instant >= iCutoverMillis) { throw ex; } }
+} else if (offsetLocal >= 0) {
+String best = null;
+if (best == null || id.length() > best.length()) { best = id; } } } if (best != null) { bucket.setZone(DateTimeZone.forID(best)); return position + best.length();
+String[][] zoneStringsEn = DateTimeUtils.getDateFormatSymbols(Locale.ENGLISH).getZoneStrings(); String[] setEn = null; for (String[] strings : zoneStringsEn) { if (strings != null && strings.length == 5 && id.equals(strings[0])) { setEn = strings; break; } }
+break; } }
+if (setEn != null && setLoc != null) { byNameKeyCache.put(setEn[2], new String[] {setLoc[2], setLoc[1]});
+if (setEn[2].equals(setEn[4])) { byNameKeyCache.put(setEn[4] + "-Summer", new String[] {setLoc[4], setLoc[3]});
+byNameKeyCache.put(setEn[4], new String[] {setLoc[4], setLoc[3]});
+super();
+iType = PeriodType.time(); int[] values = ISOChronology.getInstanceUTC().get(this, duration); iType = PeriodType.standard(); iValues = new int[8]; System.arraycopy(values, 0, iValues, 4, 4);
+map.put("WET", "WET"); map.put("CET", "CET"); map.put("MET", "CET"); map.put("ECT", "CET"); map.put("EET", "EET");
+map.put("IET", "America/Indiana/Indianapolis");
+map.put("AGT", "America/Argentina/Buenos_Aires");
+
+
+
+map.put("IST", "Asia/Kolkata");
+map.put("VST", "Asia/Ho_Chi_Minh");
+} if (resetFields) { for (int i = 0; i < count; i++) { millis = savedFields[i].set(millis, i == (count - 1)); }
+} else if (offsetLocal > 0) { long prev = previousTransition(instantAdjusted); if (prev < instantAdjusted) { int offsetPrev = getOffset(prev); int diff = offsetPrev - offsetLocal; if (instantAdjusted - prev <= diff) { return offsetPrev; } }
+return iZone.convertLocalToUTC(localInstant, false, instant);
+return iZone.convertLocalToUTC(localInstant, false, instant);
+return iZone.convertLocalToUTC(localInstant, false, instant);
+long result = iZone.convertLocalToUTC(localInstant, false, instant);
+return iZone.convertLocalToUTC(localInstant, false, instant);
+return iZone.convertLocalToUTC(localInstant, false, instant);
+return iZone.convertLocalToUTC(localInstant, false, instant);
+if (sep.iAfterParser == null && sep.iAfterPrinter == null) {
+}
+char firstSigDigit = 0; for(int i = pfxLen; i < str.length(); i++) { firstSigDigit = str.charAt(i); if (firstSigDigit == '0') { pfxLen++; } else { break; } }
+if (hexDigits > 16 || (hexDigits == 16 && firstSigDigit > '7')) {
+if (hexDigits > 8 || (hexDigits == 8 && firstSigDigit > '7')) {
+} if (str.contains("#")) { throw new IllegalArgumentException("Invalid locale format: " + str);
+if(numDecimals <= 7){
+}
+if(numDecimals <= 16){
+}
+private final HashMap<String, CharSequence> lookupMap;
+lookupMap = new HashMap<String, CharSequence>();
+this.lookupMap.put(seq[0].toString(), seq[1]);
+final CharSequence result = lookupMap.get(subSeq.toString());
+if (ch0 == '_') { if (len < 3) { throw new IllegalArgumentException("Invalid locale format: " + str); } final char ch1 = str.charAt(1); final char ch2 = str.charAt(2); if (!Character.isUpperCase(ch1) || !Character.isUpperCase(ch2)) { throw new IllegalArgumentException("Invalid locale format: " + str); } if (len == 3) { return new Locale("", str.substring(1, 3)); } if (len < 5) { throw new IllegalArgumentException("Invalid locale format: " + str); } if (str.charAt(3) != '_') { throw new IllegalArgumentException("Invalid locale format: " + str); } return new Locale("", str.substring(1, 3), str.substring(4)); } else {
+}
+pos += Character.charCount(Character.codePointAt(input, pt));
+
+if (str.trim().startsWith("--")) {
+throw new NumberFormatException(str + " is not a valid number."); }
+
+
+TimeZone zone = calendar.getTimeZone();
+} if (patternMatcher.regionStart() != patternMatcher.regionEnd()) { throw new IllegalArgumentException("Failed to parse \""+pattern+"\" ; gave up at index "+patternMatcher.regionStart());
+
+
+} } else { if (end <= start) { throw new IllegalArgumentException("Parameter end (" + end + ") must be greater than start (" + start + ")");
+if (chars != null && chars.length == 0) { throw new IllegalArgumentException("The chars array must not be empty"); }
+if (chars != null) { end = chars.length; } else {
+}
+private static final Map<String, Class<?>> primitiveTypes = new HashMap<String, Class<?>>();
+primitiveTypes.put("byte", byte.class); primitiveTypes.put("short", short.class); primitiveTypes.put("int", int.class); primitiveTypes.put("long", long.class); primitiveTypes.put("float", float.class); primitiveTypes.put("double", double.class); primitiveTypes.put("boolean", boolean.class); primitiveTypes.put("char", char.class); primitiveTypes.put("void", void.class);
+try {
+} catch (ClassNotFoundException cnfe) { Class<?> cls = primitiveTypes.get(name); if (cls != null) return cls; else throw cnfe; }
+if (cs1 instanceof String && cs2 instanceof String) {
+} return CharSequenceUtils.regionMatches(cs1, false, 0, cs2, 0, Math.max(cs1.length(), cs2.length()));
+for (TypeVariable<?> var : toTypeVarAssigns.keySet()) { Type toTypeArg = unrollVariableAssignments(var, toTypeVarAssigns); Type fromTypeArg = unrollVariableAssignments(var, fromTypeVarAssigns);
+if (toClass.equals(cls)) {
+if (str.startsWith("0x") || str.startsWith("-0x") || str.startsWith("0X") || str.startsWith("-0X")) {
+int len = input.length();
+pos+= c.length; continue;
+
+
+
+
+if (tokenLen == 2) { rule = TwoDigitYearField.INSTANCE;
+rule = selectNumberRule(Calendar.YEAR, tokenLen < 4 ? 4 : tokenLen);
+if(input.charAt(index) == '&' && index < seqEnd - 2 && input.charAt(index + 1) == '#') {
+if(start == seqEnd) { return 0; }
+while(end < seqEnd && ( (input.charAt(end) >= '0' && input.charAt(end) <= '9') || (input.charAt(end) >= 'a' && input.charAt(end) <= 'f') || (input.charAt(end) >= 'A' && input.charAt(end) <= 'F') ) )
+boolean semiNext = (end != seqEnd) && (input.charAt(end) == ';');
+return 2 + (end - start) + (isHex ? 1 : 0) + (semiNext ? 1 : 0);
+StringBuilder buf = new StringBuilder(noOfItems * 16);
+StringBuilder buf = new StringBuilder(noOfItems * 16);
+cal1.get(Calendar.HOUR_OF_DAY) == cal2.get(Calendar.HOUR_OF_DAY) &&
+if ((u == 0) || (v == 0)) { if ((u == Integer.MIN_VALUE) || (v == Integer.MIN_VALUE)) { throw new ArithmeticException("overflow: gcd is 2^31"); } return Math.abs(u) + Math.abs(v); }  if (Math.abs(u) == 1 || Math.abs(v) == 1) {
+private static final int HASH_SEED = 31;
+@Override public boolean equals(Object obj) { if (obj == this) { return true; } if (obj == null) { return false; } if (!super.equals(obj)) { return false; } if (ObjectUtils.notEqual(getClass(), obj.getClass())) { return false; } ExtendedMessageFormat rhs = (ExtendedMessageFormat)obj; if (ObjectUtils.notEqual(toPattern, rhs.toPattern)) { return false; } if (ObjectUtils.notEqual(registry, rhs.registry)) { return false; } return true; }       @Override public int hashCode() { int result = super.hashCode(); result = HASH_SEED * result + ObjectUtils.hashCode(registry); result = HASH_SEED * result + ObjectUtils.hashCode(toPattern); return result; }
+return foundDigit && !hasExp && !hasDecPoint;
+{"\u00CA", "&Ecirc;"}, {"\u00CB", "&Euml;"}, {"\u00CC", "&Igrave;"}, {"\u00CD", "&Iacute;"}, {"\u00CE", "&Icirc;"}, {"\u00CF", "&Iuml;"}, {"\u00D0", "&ETH;"}, {"\u00D1", "&Ntilde;"}, {"\u00D2", "&Ograve;"}, {"\u00D3", "&Oacute;"}, {"\u00D4", "&Ocirc;"}, {"\u00D5", "&Otilde;"}, {"\u00D6", "&Ouml;"}, {"\u00D7", "&times;"}, {"\u00D8", "&Oslash;"}, {"\u00D9", "&Ugrave;"}, {"\u00DA", "&Uacute;"}, {"\u00DB", "&Ucirc;"}, {"\u00DC", "&Uuml;"}, {"\u00DD", "&Yacute;"}, {"\u00DE", "&THORN;"}, {"\u00DF", "&szlig;"}, {"\u00E0", "&agrave;"}, {"\u00E1", "&aacute;"}, {"\u00E2", "&acirc;"}, {"\u00E3", "&atilde;"}, {"\u00E4", "&auml;"},
+Calendar c = new GregorianCalendar(mTimeZone, mLocale);
+if (expPos < decPos || expPos > str.length()) {
+if (expPos > str.length()) { throw new NumberFormatException(str + " is not a valid number."); }
+if(entityValue > 0xFFFF) { char[] chrs = Character.toChars(entityValue); out.write(chrs[0]); out.write(chrs[1]); } else {
+}
+static int toJavaVersionInt(String version) {
+int csLast = csLen - 1;
+int searchLast = searchLen - 1;
+if (i < csLast && j < searchLast && Character.isHighSurrogate(ch)) {
+if (searchChars[j + 1] == cs.charAt(i + 1)) { return i; } } else {
+}
+public static boolean containsAny(String cs, char[] searchChars) {
+if (Character.isHighSurrogate(ch)) { if (j == searchLast) {
+return true; } if (i < csLast && searchChars[j + 1] == cs.charAt(i + 1)) {
+public static boolean containsAny(String cs, String searchChars) {
+int csLast = csLen - 1;
+int searchLast = searchLen - 1;
+if (i < csLast && j < searchLast && Character.isHighSurrogate(ch)) { if (searchChars[j + 1] == cs.charAt(i + 1)) { continue outer; } } else {
+}
+boolean chFound = searchChars.indexOf(ch) >= 0; if (i + 1 < strLen && Character.isHighSurrogate(ch)) { char ch2 = str.charAt(i + 1); if (chFound && searchChars.indexOf(ch2) < 0) {
+} } else { if (!chFound) { return i; }
+int csLast = csLen - 1;
+int searchLast = searchLen - 1;
+if (Character.isHighSurrogate(ch)) { if (j == searchLast) {
+return false; } if (i < csLast && searchChars[j + 1] == cs.charAt(i + 1)) { return false; } } else {
+}
+int csLastIndex = csLength - 1; int searchLastIndex = searchLength - 1;
+if (i < csLastIndex && j < searchLastIndex && ch >= Character.MIN_HIGH_SURROGATE && ch <= Character.MAX_HIGH_SURROGATE) {
+if (searchChars[j + 1] == cs.charAt(i + 1)) { return true; } } else {
+}
+private static final ThreadLocal<Set<IDKey>> REGISTRY = new ThreadLocal<Set<IDKey>>();
+Set<IDKey> registry = getRegistry(); return registry != null && registry.contains(new IDKey(value));
+synchronized (HashCodeBuilder.class) { if (getRegistry() == null) { REGISTRY.set(new HashSet<IDKey>()); } }
+Set<IDKey> s = getRegistry(); if (s != null) { s.remove(new IDKey(value)); synchronized (HashCodeBuilder.class) { if (s.isEmpty()) { REGISTRY.remove(); } } }
+classes[i] = array[i] == null ? null : array[i].getClass();
+return REGISTRY.get();
+return m != null && m.containsKey(value);
+throw new IllegalArgumentException("Arguments cannot both be null");
+throw new IllegalArgumentException("Array and element cannot both be null");
+if (!Character.isDigit(lastChar) && lastChar != '.') {
+if (chars[i] == '.') { if (hasDecPoint || hasExp) {  return false; }  return foundDigit; }
+try {
+} catch (ArrayStoreException ase) {
+final Class<?> type2 = array2.getClass().getComponentType(); if (!type1.isAssignableFrom(type2)){ throw new IllegalArgumentException("Cannot store "+type2.getName()+" in an array of "+type1.getName()); } throw ase; }
+calendar.getTime();
+if (searchList[i] == null || replacementList[i] == null) { continue; }
+int len = searchStr.length(); int max = str.length() - len; for (int i = 0; i <= max; i++) { if (str.regionMatches(true, i, searchStr, 0, len)) { return true; } } return false;
+StringBuffer arrayPrefix = new StringBuffer();
+if (className.startsWith("[")) { while (className.charAt(0) == '[') { className = className.substring(1); arrayPrefix.append("[]"); }
+if (className.charAt(0) == 'L' && className.charAt(className.length() - 1) == ';') { className = className.substring(1, className.length() - 1); } }  if (reverseAbbreviationMap.containsKey(className)) { className = reverseAbbreviationMap.get(className); }
+return out + arrayPrefix;
+if (className == null || className.length() == 0) {
+while (className.charAt(0) == '[') { className = className.substring(1); }
+if (className.charAt(0) == 'L' && className.charAt(className.length() - 1) == ';') { className = className.substring(1); }
+int c = Character.codePointAt(str, i);
+if (c >= 0x010000 && i < len - 1) { writer.write("&#"); writer.write(Integer.toString(c, 10)); writer.write(';'); i++; } else if (c > 0x7F) {
+next(pos);
+} if (val.length() == 1 && !Character.isDigit(val.charAt(0))) { throw new NumberFormatException(val + " is not a valid number.");
+if (lower > str.length()) { lower = str.length(); }
+return escapeJavaStyleString(str, false, false);
+escapeJavaStyleString(out, str, false, false);
+return escapeJavaStyleString(str, true, true);
+escapeJavaStyleString(out, str, true, true); }          private static String escapeJavaStyleString(String str, boolean escapeSingleQuotes, boolean escapeForwardSlash) {
+escapeJavaStyleString(writer, str, escapeSingleQuotes, escapeForwardSlash);
+private static void escapeJavaStyleString(Writer out, String str, boolean escapeSingleQuote, boolean escapeForwardSlash) throws IOException {
+if (escapeForwardSlash) {
+}
+if (str == null) { str = ""; }
+if (str == null) { str = ""; }
+if (lhs instanceof java.math.BigDecimal) { isEquals = (((java.math.BigDecimal)lhs).compareTo(rhs) == 0); } else {
+}
+if (numerator == 0) { return equals(ZERO) ? this : ZERO; }
+if (locale == null) { locale = Locale.getDefault(); }  key = new Pair(key, locale);
+
+if (locale == null) { locale = Locale.getDefault(); } key = new Pair(key, locale);
+
+return false;
+break; case '/': out.write('\\'); out.write('/');
+}
+
+}
+
+if (ch3 == '_') { return new Locale(str.substring(0, 2), "", str.substring(4)); }
+if(this.runningState == STATE_RUNNING) {
+}
+private transient Rule[] mRules;    private transient int mMaxLengthEstimate;
+private void readObject(ObjectInputStream in) throws IOException, ClassNotFoundException { in.defaultReadObject(); init(); }
+return availableLocaleList().contains(locale);
+&& (numeric.charAt(0) == '-' && isDigits(numeric.substring(1)) || isDigits(numeric))) {
+str.getChars(0, width, buffer, size);
+for (int i = 0; i < this.size; i++) {
+for (int i = startIndex; i < size; i++) {
+int len = size - strLen + 1;
+if (entityValue > 0xFFFF) { entityValue = -1; }
+break;
+if (entityValue > 0xFFFF) { entityValue = -1; }
+entityValue = -1;
+end.add(Calendar.MONTH, -1); days += end.getActualMaximum(Calendar.DAY_OF_MONTH);
+end.add(Calendar.MONTH, 1);
+
+
+if (other == this) { return 0; } if (other.getClass() != this.getClass()) { if (other.getClass().getName().equals(this.getClass().getName())) { return iValue - getValueInOtherClassLoader(other); } throw new ClassCastException( "Different enum class '" + ClassUtils.getShortClassName(other.getClass()) + "'"); }
+private int getValueInOtherClassLoader(Object other) { try { Method mth = other.getClass().getMethod("getValue", null); Integer value = (Integer) mth.invoke(other, null); return value.intValue(); } catch (NoSuchMethodException e) {
+} catch (IllegalAccessException e) {
+} catch (InvocationTargetException e) {
+} throw new IllegalStateException("This should not happen"); }
+if (field == Calendar.MILLISECOND) { return; }        Date date = val.getTime(); long time = date.getTime(); boolean done = false;   int millisecs = val.get(Calendar.MILLISECOND); if (!round || millisecs < 500) { time = time - millisecs; if (field == Calendar.SECOND) { done = true; } }   int seconds = val.get(Calendar.SECOND); if (!done && (!round || seconds < 30)) { time = time - (seconds * 1000L); if (field == Calendar.MINUTE) { done = true; } }   int minutes = val.get(Calendar.MINUTE); if (!done && (!round || minutes < 30)) { time = time - (minutes * 60000L); }   if (date.getTime() != time) { date.setTime(time); val.setTime(date); }
+if (offset != 0) {
+}
+for (int position = 0; position < indexOfVararg; position++) { Matcher m = matchers.get(position); if (m instanceof CapturesArguments) { ((CapturesArguments) m).captureFrom(invocation.getArgumentAt(position, Object.class)); } } for (int position = indexOfVararg; position < matchers.size(); position++) { Matcher m = matchers.get(position); if (m instanceof CapturesArguments) { ((CapturesArguments) m).captureFrom(invocation.getRawArguments()[position - indexOfVararg]); } }
+import org.mockito.exceptions.Reporter;
+validateInput(durationMillis);
+private void validateInput(long durationMillis) { if (durationMillis < 0) { new Reporter().cannotCreateTimerWithNegativeDurationTime(durationMillis); } }
+for (Matcher m : uniqueMatcherSet(indexOfVararg)) {
+Object rawArgument = invocation.getRawArguments()[indexOfVararg]; for (int i = 0; i < Array.getLength(rawArgument); i++) { ((CapturesArguments) m).captureFrom(Array.get(rawArgument, i)); }
+private Set<Matcher> uniqueMatcherSet(int indexOfVararg) { HashSet<Matcher> set = new HashSet<Matcher>(); for (int position = indexOfVararg; position < matchers.size(); position++) { Matcher matcher = matchers.get(position); if(matcher instanceof MatcherDecorator) { set.add(((MatcherDecorator) matcher).getActualMatcher()); } else { set.add(matcher); } } return set; }
+"But found this interaction on mock '" + safelyGetMockName(undesired.getMock()) + "':",
+"But found this interaction on mock '" + safelyGetMockName(undesired.getMock()) + "':",
+if (details.getCause() == null) { return details.getMessage(); }
+catch (AssertionError e) {
+return reportMatcher(new InstanceOf(Boolean.class)).returnFalse();
+return reportMatcher(new InstanceOf(Byte.class)).returnZero();
+return reportMatcher(new InstanceOf(Character.class)).returnChar();
+return reportMatcher(new InstanceOf(Integer.class)).returnZero();
+return reportMatcher(new InstanceOf(Long.class)).returnZero();
+return reportMatcher(new InstanceOf(Float.class)).returnZero();
+return reportMatcher(new InstanceOf(Double.class)).returnZero();
+return reportMatcher(new InstanceOf(Short.class)).returnZero();
+return (T) reportMatcher(new InstanceOf(Object.class)).returnNull();
+return (T) reportMatcher(new InstanceOf(clazz)).returnFor(clazz);
+return (T) reportMatcher(Any.ANY).returnNull();
+return reportMatcher(new InstanceOf(String.class)).returnString();
+return reportMatcher(new InstanceOf(List.class)).returnList();
+return anyList();
+return reportMatcher(new InstanceOf(Set.class)).returnSet();
+return anySet();
+return reportMatcher(new InstanceOf(Map.class)).returnMap();
+return anyMap();
+return reportMatcher(new InstanceOf(Collection.class)).returnList();
+return anyCollection();
+registerTypeParametersOn(new TypeVariable[] { typeVariable });
+} else if (typeParameter != actualTypeArgument) {
+import java.lang.reflect.Modifier;
+import org.mockito.internal.stubbing.defaultanswers.GloballyConfiguredAnswer;
+if (Modifier.isAbstract(invocation.getMethod().getModifiers())) { return new GloballyConfiguredAnswer().answer(invocation); }
+import org.mockito.mock.MockCreationSettings;
+newDeepStubMock(returnTypeGenericMetadata, invocation.getMock()),
+private Object newDeepStubMock(GenericMetadataSupport returnTypeGenericMetadata, Object parentMock) { MockCreationSettings parentMockSettings = new MockUtil().getMockSettings(parentMock);
+withSettingsUsing(returnTypeGenericMetadata, parentMockSettings)
+private MockSettings withSettingsUsing(GenericMetadataSupport returnTypeGenericMetadata, MockCreationSettings parentMockSettings) {
+return propagateSerializationSettings(mockSettings, parentMockSettings)
+private MockSettings propagateSerializationSettings(MockSettings mockSettings, MockCreationSettings parentMockSettings) { return mockSettings.serializable(parentMockSettings.getSerializableMode()); }
+if (this == o) { return true; } if (o instanceof DelegatingMethod) { DelegatingMethod that = (DelegatingMethod) o; return method.equals(that.method); } else {
+}
+return method.hashCode();
+if (actual instanceof Class) {
+} else if (actual instanceof ParameterizedType) {
+return (Class) ((ParameterizedType) actual).getRawType(); }
+if (((MockAwareVerificationMode) verificationMode).getMock() == invocation.getMock()) {
+} else {
+mockingProgress.verificationStarted(verificationMode);
+import org.mockito.internal.verification.MockAwareVerificationMode;
+if (verificationMode instanceof MockAwareVerificationMode && ((MockAwareVerificationMode) verificationMode).getMock() == invocation.getMock()) {
+}
+import org.mockito.internal.verification.MockAwareVerificationMode;
+mockingProgress.verificationStarted(new MockAwareVerificationMode(mock, mode));
+import org.mockito.internal.util.reflection.BeanPropertySetter;
+if (!new BeanPropertySetter(fieldInstance, field).set(matchingMock)) {
+}
+return MOCKITO_CORE.mock(classToMock, mockSettings, true);
+.defaultAnswer(CALLS_REAL_METHODS), true);
+public <T> T mock(Class<T> classToMock, MockSettings mockSettings, boolean shouldResetOngoingStubbing) {
+if (shouldResetOngoingStubbing) {
+}
+private boolean serializable;
+this.serializable = true; return this;
+return serializable;
+import java.io.Serializable;
+if (settings.isSerializable()) { ancillaryTypes = interfaces == null ? new Class<?>[] {Serializable.class} : new ArrayUtils().concat(interfaces, Serializable.class); } else {
+}
+} else if (type == Iterable.class) { return new ArrayList<Object>(0);
+Object injected = mockCandidateFilter.filterCandidate(mocks, field, orderedInstanceFields, instance).thenInject();
+import java.util.List;
+public OngoingInjecter filterCandidate(final Collection<Object> mocks, final Field field, List<Field> fields, final Object fieldInstance) {
+import java.util.List;
+List<Field> fields, Object instance
+Field field, List<Field> fields, Object fieldInstance) {
+return next.filterCandidate(mockNameMatches, field, fields,
+} else if (mocks.size() == 1) { String mockName = mockUtil.getMockName(mocks.iterator().next()) .toString();  for (Field otherField : fields) { if (!otherField.equals(field) && otherField.getType().equals(field.getType()) && otherField.getName().equals(mockName)) {  return new OngoingInjecter() { public Object thenInject() { return null; } }; } }
+return next.filterCandidate(mocks, field, fields, fieldInstance);
+public OngoingInjecter filterCandidate(Collection<Object> mocks, Field field, List<Field> fields, Object fieldInstance) {
+return next.filterCandidate(mockTypeMatches, field, fields, fieldInstance);
+Instantiator instantiator = new InstantiatorProvider().getInstantiator(settings);
+mockInstance = instantiator.newInstance(mockedProxyType);
+"  instance creation by : " + instantiator.getClass().getSimpleName(),
+return withParams(cls, outerClassInstance);
+private static <T> T withParams(Class<T> cls, Object... params) {
+for (Constructor<?> constructor : cls.getDeclaredConstructors()) { Class<?>[] types = constructor.getParameterTypes(); if (paramsMatch(types, params)) { return (T) constructor.newInstance(params); } }
+throw paramsException(cls, null);
+private static boolean paramsMatch(Class<?>[] types, Object[] params) { if (params.length != types.length) { return false; } for (int i = 0; i < params.length; i++) { if (!types[i].isInstance(params[i])) { return false; } } return true; }
+if (o1 == o2 ) { return true; } else if (o1 == null || o2 == null) {
+private transient MockitoCore mockitoCore; private transient ReturnsEmptyValues delegate;
+instantiateMockitoCoreIfNeeded(); instantiateDelegateIfNeeded();
+private synchronized void instantiateMockitoCoreIfNeeded() { if (mockitoCore == null) { mockitoCore = new MockitoCore(); } }
+private synchronized void instantiateDelegateIfNeeded() { if (delegate == null) { delegate = new ReturnsEmptyValues(); } }
+.serializable()
+container.addAnswer(new SerializableAnswer() {
+abstract class SerializableAnswer implements Answer<Object>, Serializable {
+}
+return invocation.getMock() == invocation.getArguments()[0] ? 0 : 1;
+import org.mockito.MockSettings;
+import static org.mockito.Mockito.mock; import static org.mockito.Mockito.withSettings;
+return getMock(invocation, returnTypeGenericMetadata);
+private Object getMock(InvocationOnMock invocation, GenericMetadataSupport returnTypeGenericMetadata) throws Throwable {
+return recordDeepStubMock(createNewDeepStubMock(returnTypeGenericMetadata), container);
+private Object createNewDeepStubMock(GenericMetadataSupport returnTypeGenericMetadata) { return mock( returnTypeGenericMetadata.rawType(), withSettingsUsing(returnTypeGenericMetadata) ); }
+private MockSettings withSettingsUsing(GenericMetadataSupport returnTypeGenericMetadata) { MockSettings mockSettings = returnTypeGenericMetadata.rawExtraInterfaces().length > 0 ? withSettings().extraInterfaces(returnTypeGenericMetadata.rawExtraInterfaces()) : withSettings();
+return mockSettings .defaultAnswer(returnsDeepStubsAnswerUsing(returnTypeGenericMetadata)); }
+private ReturnsDeepStubs returnsDeepStubsAnswerUsing(final GenericMetadataSupport returnTypeGenericMetadata) { return new ReturnsDeepStubs() { @Override protected GenericMetadataSupport actualParameterizedType(Object mock) { return returnTypeGenericMetadata; } }; }
+private Object recordDeepStubMock(final Object mock, InvocationContainerImpl container) throws Throwable {
+primitiveValues.put(double.class, 0D);
+MethodInterceptorFilter newFilter = newMethodInterceptorFilter(oldMockHandler.getMockSettings());
+Object injected = mockCandidateFilter.filterCandidate(mocks, field, fieldInstance).thenInject(); mocks.remove(injected);
+description.appendText(wanted == null ? "null" : wanted.toString());
+public void smartNullPointerException(Object obj, Location location) {
+obj,
+new Reporter().smartNullPointerException(obj, location);
+import java.util.Arrays;
+String args = Arrays.toString(invocation.getArguments()); return invocation.getMethod().getName() + "(" + args.substring(1, args.length() - 1) +	")";
+import static org.mockito.Mockito.withSettings;
+field.set(testClass, Mockito.mock(instance.getClass(), withSettings() .spiedInstance(instance) .defaultAnswer(Mockito.CALLS_REAL_METHODS) .name(field.getName())));
+if (m1.getName() != null && m1.getName().equals(m2.getName())) {
+Class[] params1 = m1.getParameterTypes(); Class[] params2 = m2.getParameterTypes(); if (params1.length == params2.length) { for (int i = 0; i < params1.length; i++) { if (params1[i] != params2[i]) return false; } return true; } } return false;
+if (m instanceof CapturesArguments && i.getArguments().length > k) {
+return reportMatcher(new InstanceOf(clazz)).<T>returnFor(clazz);
+return (T) reportMatcher(new Equals(value)).<T>returnFor((Class) value.getClass());
+return (T) reportMatcher(new Same(value)).<T>returnFor((Class) value.getClass());
+import org.mockito.exceptions.Reporter;
+if (this.getMethod().getDeclaringClass().isInterface()) { new Reporter().cannotCallRealMethodOnInterface(); }
+if (answer instanceof CallsRealMethods) { validateMockingConcreteClass((CallsRealMethods) answer, invocation); }
+private void validateMockingConcreteClass(CallsRealMethods answer, Invocation invocation) { if (invocation.getMethod().getDeclaringClass().isInterface()) { reporter.cannotCallRealMethodOnInterface(); } }
+return StringDescription.toString(m).equals(arg == null? "null" : arg.toString());

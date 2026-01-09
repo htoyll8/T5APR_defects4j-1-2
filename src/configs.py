@@ -32,7 +32,8 @@ quixbugs_genpy_dir: Path = generated_assets_root / "QuixBugs-Python"
 quixbugs_genjava_dir: Path = generated_assets_root / "QuixBugs-Java"
 
 # Defects4J configs
-d4j_version = "2.0"
+# d4j_version = "2.0"
+d4j_version = "1.2"
 d4j_root: Path = benchmarks_root / "Defects4J"
 d4j_bin: Path = d4j_root / "framework/bin/defects4j"
 d4j_gen_dir: Path = generated_assets_root / "Defects4J"
